@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>"{{ query }}" の検索結果</h2>
+
+{% if results %}
+<ul class="book-list">
+  {% for book in results %}
+  <li>
+    <div class="book-card">
+      <h3>{{ book.title }}</h3>
+      <p>著者: {{ book.author }}</p>
+      {% if book.cover_url %}
+      <img src="{{ book.cover_url }}" alt="{{ book.title }}の表紙" width="100">
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>該当する本は見つかりませんでした。</p>
+{% endif %}
+{% endblock %}

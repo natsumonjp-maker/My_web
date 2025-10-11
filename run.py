@@ -1,10 +1,14 @@
 import sys
 import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from my_web.app import create_app
+# プロジェクトルートをPythonパスに追加
+project_root = os.path.abspath(os.path.dirname(__file__))
+sys.path.insert(0, project_root)
+
+# 相対インポートを使用
+from app import create_app
 
 app = create_app()
 
-if __name__ == '__main__':
-    app.run()
+if __name__ == "__main__":
+    app.run(debug=False, use_reloader=False)

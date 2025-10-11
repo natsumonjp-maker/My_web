@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ current_user.nickname }}さんのページ{% endblock %}
+
+{% block content %}
+<h1>こんにちは、{{ current_user.nickname }} さん！📚</h1>
+
+<!-- 検索フォーム -->
+<form method="GET" action="{{ url_for('search.search') }}">
+  <input type="text" name="query" placeholder="本のタイトルや著者を検索">
+  <button type="submit">検索</button>
+</form>
+
+<hr>
+
+<!-- 読んだ本の登録フォーム -->
+<h2>読んだ本を登録</h2>
+<form method="POST">
+  <label>タイトル:</label><br>
+  <input type="text" name="title" required><br>
+
+  <label>著者:</label><br>
+  <input type="text" name="author" required><br>
+
+  <label>表紙画像URL:</label><br>
+  <input type="url" name="cover_url"><br>
+
+  <button type="submit">登録</button>
+</form>
+
+<hr>
+
+<!-- 登録済みの本一覧 -->
+<h2>読んだ本一覧</h2>
+<ul>
+  {% for book in books %}
+    <li>
+      <strong>{{ book.title }}</strong> - {{ book.author }}<br>
+      {% if book.cover_url %}
+        <img src="{{ book.cover_url }}" alt="表紙" width="100"><br>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
