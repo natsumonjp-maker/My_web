@@ -32,6 +32,39 @@ def mypage():
     return render_template("mypage.html", books=books)
 
 
+@main_bp.route("/edit/<int:book_id>", methods=["GET", "POST"])
+@login_required
+def edit_book(book_id):
+    book = Book.query.get_or_404(book_id)
+    if book.user_id != current_user.id:
+        flash("編集権限がありません", "danger")
+        return redirect(url_for("main.mypage"))
+
+    if request.method == "POST":
+        book.title = request.form["title"]
+        book.author = request.form["author"]
+        book.cover_url = request.form["cover_url"]
+        db.session.commit()
+        flash("本を更新しました！", "success")
+        return redirect(url_for("main.mypage"))
+
+    return render_template("edit_book.html", book=book)
+
+
+@main_bp.route("/delete/<int:book_id>", methods=["POST"])
+@login_required
+def delete_book(book_id):
+    book = Book.query.get_or_404(book_id)
+    if book.user_id != current_user.id:
+        flash("削除権限がありません", "danger")
+        return redirect(url_for("main.mypage"))
+
+    db.session.delete(book)
+    db.session.commit()
+    flash("本を削除しました", "info")
+    return redirect(url_for("main.mypage"))
+
+
 @main_bp.route("/routes")
 def list_routes():
     lines = []

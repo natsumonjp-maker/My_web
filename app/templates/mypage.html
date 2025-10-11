@@ -38,6 +38,10 @@
       {% if book.cover_url %}
         <img src="{{ book.cover_url }}" alt="表紙" width="100"><br>
       {% endif %}
+      <a href="{{ url_for('main.edit_book', book_id=book.id) }}">編集</a>
+      <form method="POST" action="{{ url_for('main.delete_book', book_id=book.id) }}" style="display:inline;">
+        <button type="submit" onclick="return confirm('本当に削除しますか？');">削除</button>
+      </form>
     </li>
   {% endfor %}
 </ul>

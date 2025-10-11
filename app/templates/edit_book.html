@@ -1,0 +1,14 @@
+<h2>本の編集</h2>
+<form method="POST">
+  <label>タイトル:</label><br>
+  <input type="text" name="title" value="{{ book.title }}" required><br>
+
+  <label>著者:</label><br>
+  <input type="text" name="author" value="{{ book.author }}" required><br>
+
+  <label>表紙画像URL:</label><br>
+  <input type="url" name="cover_url" value="{{ book.cover_url }}"><br>
+
+  <button type="submit">更新</button>
+</form>
+<a href="{{ url_for('main.mypage') }}">← マイページに戻る</a>
